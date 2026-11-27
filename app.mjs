@@ -40,7 +40,12 @@ function renderBook() {
   host.replaceChildren();
   document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===scope)));
   let orders;
-  try {orders=due(stored(),scope);}
+  try {
+    const all=stored();
+    orders=due(all,scope);
+    $('todayCount').textContent=due(all,'Today').length;
+    $('eveCount').textContent=due(all,'Evening').length;
+  }
   catch {host.textContent='Order book unavailable. Check browser storage.';return;}
   if(!orders.length) {
     const empty=element('div','','empty');
@@ -49,8 +54,14 @@ function renderBook() {
   }
   for(const o of orders) {
     const card=element('article','','order');
-    card.append(element('h3','Token '+o.token+' · '+[o.colour,o.garment].filter(Boolean).join(' ')),
-      element('p',o.action+' '+o.amount+' '+o.unit),element('small',displayDate(o.date)+' · '+o.time+' IST'));
+    const token=element('div','','token');
+    token.append(element('small','TOKEN'),element('strong',o.token));
+    const work=element('div','','work');
+    work.append(element('h3',[o.colour,o.garment].filter(Boolean).join(' ')),element('p',o.action+' '+o.amount+' '+o.unit));
+    const pickup=element('div','','pickup');
+    pickup.append(element('strong',o.time),element('small',displayDate(o.date)));
+    card.setAttribute('aria-label','Token '+o.token);
+    card.append(token,work,pickup);
     host.append(card);
   }
 }
