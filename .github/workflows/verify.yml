@@ -1,0 +1,13 @@
+name: Verify public build
+on: [push, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test test.mjs
+      - run: docker compose up --build -d
+      - run: curl --retry 12 --retry-all-errors --retry-delay 2 -fsS http://localhost:3000/ | grep -F 'Pickup book'
+      - run: curl -fsS http://localhost:3000/app.mjs > /dev/null
+      - if: always()
+        run: docker compose down

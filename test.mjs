@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fields,question,today,due} from './engine.mjs';
+const now=new Date('2026-11-26T20:00:00Z');
+const parse=s=>fields(s,now);
+const order=parse('Token sattais, navy pant, ek inch chhoti, Friday shaam chhe baje');
+test('complete Round 1 order',()=>assert.deepEqual(order,{token:'27',colour:'navy',garment:'Trousers',action:'Shorten',amount:1,unit:'in',date:'2026-11-27',time:'18:00'}));
+test('Hindi transcript',()=>assert.deepEqual(parse('टोकन २७ नेवी पैंट एक इंच छोटी शुक्रवार शाम छह बजे'),order));
+test('correction preserves other fields',()=>assert.deepEqual({...order,...parse('Dedh inch, ek inch nahi')},{...order,amount:1.5}));
+test('missing unit prompts',()=>assert.ok(question({...order,unit:null})));
+test('no guessed evening hour',()=>assert.equal(parse('aaj shaam').time,null));
+test('no guessed AM/PM',()=>assert.equal(parse('6 baje').time,null));
+test('ambiguous measurement',()=>assert.equal(parse('1 inch or 2 inch').amount,null));
+test('midnight in India',()=>assert.equal(today(now),'2026-11-27'));
+test('tomorrow at noon',()=>assert.deepEqual(parse('kal 12 pm'),{date:'2026-11-28',time:'12:00'}));
+test('evening list and order',()=>assert.deepEqual(due(['18:00','08:00','16:00'].map(time=>({...order,time})),'Evening',order.date).map(o=>o.time),['16:00','18:00']));
+test('fractions using unsupported syntax require clarification',()=>assert.equal(parse('1/2 inch').amount,null));
+test('negative measurements require clarification',()=>assert.equal(parse('-2 inch').amount,null));

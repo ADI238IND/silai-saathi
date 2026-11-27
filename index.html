@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173f38"><title>Silai Saathi · Tailor’s order book</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><b class="mark">✂</b> Silai Saathi</div><span>सिलाई साथी</span></header>
+<main><section class="intro"><div><small>ALTERATION DESK</small><h1>Pickup book</h1><p id="date"></p></div><span class="ticket">✂<br><em>PAPER TOKEN</em></span></section>
+<div class="layout"><section class="counter"><small>AT THE COUNTER</small><h2>Speak an order</h2><p>Say the token, garment, alteration and pickup time.</p>
+<button class="primary" id="mic">◉ &nbsp; Bolo · Speak</button>
+<p id="status" role="status">Ready for Hindi or Hinglish.</p>
+<details id="dictation"><summary>Wispr Flow or keyboard</summary><form id="form"><label for="utterance">Dictate or type an instruction</label><textarea id="utterance" rows="2" placeholder="Token 27, navy pant, ek inch chhoti, aaj shaam chhe baje"></textarea><button>Review instruction</button></form></details>
+<div id="review" hidden><small>UNSAVED TOKEN</small><h2 id="draftTitle"></h2><dl id="facts"></dl><p id="prompt"></p><div class="actions"><button id="save">Haan · Save</button><button id="repeat">Phir suno</button><button id="cancel">Radd karo</button></div>
+<form id="measure" hidden><label>Amount <input id="amount" type="number" min="0.01" max="50" step="0.01" required></label><label>Unit <select id="unit"><option>inch</option><option>cm</option></select></label><button>Apply</button></form></div>
+<details><summary>What can I say?</summary><p>“Token sattais, navy pant, ek inch chhoti, Friday shaam chhe baje.”</p><p>Correct with “Dedh inch, ek inch nahi.” Save with “Haan, save karo.” Hear evening pickups with “Aaj shaam ke orders batao.”</p></details></section>
+<section class="book"><small>WORKSHOP LEDGER</small><h2>Aaj ke orders</h2><nav aria-label="Filter pickups"><button data-scope="Today">Today</button><button data-scope="Evening">Evening</button><button data-scope="All">All orders</button></nav><div id="orders"></div><button id="listen">▷ &nbsp; Read pickups aloud</button></section></div>
+<footer>On-device order book &nbsp; · &nbsp; India Standard Time</footer></main><script type="module" src="app.mjs"></script></body></html>
